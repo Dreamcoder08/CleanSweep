@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CleanSweep — Rust Dotfile & Environment Manager",
+    "output": "docs/diagrams/cleansweep.architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/Dreamcoder08/CleanSweep",
+      "revision": "2e282e7afae86d1dc2b73f4a3cdf0499a691c847"
+    }
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Developer",
+      "sublabel": "Terminal CLI",
+      "pos": [
+        40,
+        210
+      ],
+      "size": [
+        125,
+        62
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "crates/cli",
+      "sublabel": "command parser",
+      "pos": [
+        250,
+        210
+      ],
+      "size": [
+        145,
+        62
+      ],
+      "sources": [
+        {
+          "path": "crates/cli/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "type": "backend",
+      "label": "crates/core",
+      "sublabel": "domain engine",
+      "pos": [
+        490,
+        210
+      ],
+      "size": [
+        155,
+        62
+      ],
+      "sources": [
+        {
+          "path": "crates/core/Cargo.toml"
+        },
+        {
+          "path": "docs/ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "id": "stow",
+      "type": "backend",
+      "label": "crates/stow",
+      "sublabel": "symlink manager",
+      "pos": [
+        740,
+        210
+      ],
+      "size": [
+        155,
+        62
+      ],
+      "sources": [
+        {
+          "path": "crates/stow/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "secrets",
+      "type": "security",
+      "label": "crates/secrets",
+      "sublabel": "secret protection",
+      "pos": [
+        490,
+        60
+      ],
+      "size": [
+        155,
+        60
+      ],
+      "sources": [
+        {
+          "path": "crates/secrets/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "type": "backend",
+      "label": "crates/ai",
+      "sublabel": "AI assistant hooks",
+      "pos": [
+        250,
+        60
+      ],
+      "size": [
+        145,
+        60
+      ],
+      "sources": [
+        {
+          "path": "crates/ai/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "pkg",
+      "type": "database",
+      "label": "package & templates",
+      "sublabel": "manifests · renders",
+      "pos": [
+        490,
+        360
+      ],
+      "size": [
+        165,
+        60
+      ],
+      "sources": [
+        {
+          "path": "crates/package/Cargo.toml"
+        },
+        {
+          "path": "crates/templates/Cargo.toml"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Cargo Workspace (7 Crates)",
+      "wraps": [
+        "cli",
+        "core",
+        "stow",
+        "secrets",
+        "ai",
+        "pkg"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-cli",
+      "from": "user",
+      "to": "cli",
+      "label": "invoke",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cli-core",
+      "from": "cli",
+      "to": "core",
+      "label": "dispatch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cli-ai",
+      "from": "cli",
+      "to": "ai",
+      "label": "assist",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "secrets-core",
+      "from": "secrets",
+      "to": "core",
+      "label": "redact",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "core-pkg",
+      "from": "core",
+      "to": "pkg",
+      "label": "render",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "core-stow",
+      "from": "core",
+      "to": "stow",
+      "label": "apply links",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Modular Rust Workspace",
+      "items": [
+        "Seven focused crates split CLI parsing, core orchestration, stowing, templates, packages, secrets, and AI assistance",
+        "Single-binary distribution via Cargo and install.sh"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety Boundary",
+      "items": [
+        "crates/secrets isolates sensitive config values before template rendering or stowing"
+      ]
+    }
+  ]
+}
